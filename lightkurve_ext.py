@@ -2261,6 +2261,11 @@ def search_nearby(
         )
 
     if catalog_name == "I/355/gaiadr3" and include_gaiadr3_astrophysical:
+        if "I/355/paramp" not in result_all.keys():
+            # weird edge case (possibly intermittent vizier issue)
+            warnings.warn("I/355/paramp is requested but somehow is missing in the result")
+            return result, Table()
+
         result_paramp = result_all["I/355/paramp"]
 
         # only Sources in the filtered main result

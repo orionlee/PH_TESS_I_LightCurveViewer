@@ -1353,28 +1353,30 @@ def search_gaiadr3_of_tics(
         if not add_target_as_col:
             result.remove_column("target")
 
-        result_paramp = result_paramp[
-            # separation "_r" is included, to make it easier to cross-reference
-            # a row with the main result above
-            "_r",
-            "Source",
-            "Pstar",
-            "Pbin",
-            "Teff",
-            "logg",
-            get_Fe_H_colname(result_paramp),  # "[Fe/H]" or "__Fe_H_"
-            "Dist",
-            "GMAG",
-            "Rad",
-            "SpType-ELS",
-            "ClassELS",
-            "Rad-Flame",
-            "Mass-Flame",
-            "Lum-Flame",
-            "Age-Flame",
-            "Evol",
-            "Flags-Flame",
-        ]
+        if result_paramp is not None and len(result_paramp.colnames) > 0:
+            # don't run it in weird edge case that astrophysical params table is missing / empty
+            result_paramp = result_paramp[
+                # separation "_r" is included, to make it easier to cross-reference
+                # a row with the main result above
+                "_r",
+                "Source",
+                "Pstar",
+                "Pbin",
+                "Teff",
+                "logg",
+                get_Fe_H_colname(result_paramp),  # "[Fe/H]" or "__Fe_H_"
+                "Dist",
+                "GMAG",
+                "Rad",
+                "SpType-ELS",
+                "ClassELS",
+                "Rad-Flame",
+                "Mass-Flame",
+                "Lum-Flame",
+                "Age-Flame",
+                "Evol",
+                "Flags-Flame",
+            ]
 
     if also_return_html:
         html = ""
