@@ -2326,6 +2326,38 @@ def gaia_dr3_mag_to_vmag(gmag, b_minus_r):
     return gmag - g_minus_v
 
 
+def gaia_dr4_rpmag_to_vmag(rpmag, b_minus_r):
+    """
+    Convert Gaia DR4 magnitude (`RPmag` and `BP-RP`) to Johnson V.
+
+    Based on Table 5.3 in Gaia DR4 Documentation, Section 5.5.1 Photometric relationships with other photometric systems:
+    https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu5pho/cu5pho_sec_photSystem/cu5pho_ssec_photRelations.html
+
+    The applicable range of `BP-RP` is from Table 5.5 in the documentation.
+
+    """
+    if isinstance(rpmag, list):
+        rpmag = np.asarray(rpmag)
+    v_minus_rp = (
+        -0.00035 + 0.72659 * b_minus_r + 0.06687 * b_minus_r**2
+    )
+
+    # check BP-RP is in applicable range,
+    # we check them one by one so that the warning could be specific.
+    if isinstance(b_minus_r, (float, int)):
+        b_minus_r_ary = [b_minus_r]
+    else:
+        b_minus_r_ary = b_minus_r
+    for a_b_r in b_minus_r_ary:
+        if not (-0.5 < a_b_r < 4.2):
+            warnings.warn(
+                f"gaia_dr4_rpmag_to_vmag(): b_minus_r value ({a_b_r}) is outside the applicable range for the transformation. "
+                "The result is probably not reliable."
+            )
+
+    return rpmag + v_minus_rp
+
+
 def are_stars_bound_by_plx_pm(
     rs,
     plx_diff_sig_threshold=3,
